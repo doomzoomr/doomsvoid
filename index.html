@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>doom's void</title>
+
+    <!-- Pixel fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== THEME (Lynette palette) ===== */
+        :root{
+            --bg:#000;
+            --ink:#e6f1f3;
+            --teal:#6fa9a8;
+            --teal-2:#3b8e8c;
+            --silver:#bfc7cc;
+            --purple:#b388eb;
+            --border:#234b50;
+            --shadow:0 0 18px rgba(111,169,168,.35), 0 0 28px rgba(179,136,235,.25);
+            --boxbg:rgba(14,14,16,.86);
+            --boxbg-2:rgba(10,10,12,.92);
+            --green-online:#21ff9e;
+        }
+
+        /* ===== BASE ===== */
+        html,body{height:100%}
+        body{
+            margin:0;
+            background:var(--bg);
+            color:var(--ink);
+            image-rendering: pixelated;
+            -webkit-font-smoothing:none; font-smooth:never;
+            font-family:"VT323", monospace;
+            letter-spacing:.2px;
+            overflow-x:hidden;
+        }
+        a{color:var(--teal); text-decoration:none}
+        a:hover{text-decoration:underline; text-shadow:0 0 10px var(--teal)}
+        .crt:before,.crt:after{
+            content:""; pointer-events:none; position:fixed; inset:0; z-index:1;
+            background:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size:100% 2px; mix-blend-mode:overlay; opacity:.15;
+        }
+        .crt:after{
+            background-image:url('https://upload-os-bbs.hoyolab.com/upload/2025/06/08/457273532/5de6e182b60cd89715acd86058e94b0e_4378876842308477252.webp?x-oss-process=image%2Fresize%2Cs_1000%2Fauto-orient%2C0%2Finterlace%2C1%2Fformat%2Cwebp%2Fquality%2Cq_70');
+            background-repeat:repeat; animation:static 1s steps(4) infinite; opacity:.12;
+        }
+        @keyframes static{to{transform:translateY(2px)}}
+
+        /* ===== LAYOUT ===== */
+        .wrap{width:1160px; max-width:calc(100vw - 24px); margin:14px auto 40px; display:grid; grid-template-columns: 1fr 300px; gap:10px; position:relative; z-index:2}
+        #logo{grid-column:1/-1; text-align:center; margin:8px 0 2px}
+        #logo .title{
+            font-family:"Press Start 2P", system-ui; font-size:32px; letter-spacing:4px; color:#6fe3db;
+            text-shadow:0 0 8px rgba(111,227,219,.65), 0 0 22px rgba(179,136,235,.35);
+            display:inline-block; padding:6px 10px; border:2px solid var(--border); background:rgba(0,0,0,.45);
+            box-shadow:var(--shadow); animation:flicker .08s infinite steps(2,end);
+        }
+        @keyframes flicker{50%{filter:brightness(.95)}}
+
+        /* ===== BOXES ===== */
+        .box{
+            background:var(--boxbg);
+            border:2px solid var(--border);
+            border-radius:4px;
+            padding:10px 14px;
+            box-shadow:var(--shadow);
+        }
+        .box h2{
+            margin:0 0 8px; font-family:"Press Start 2P"; font-size:14px; letter-spacing:2px; color:var(--teal);
+            text-shadow:0 0 10px rgba(111,169,168,.55), 0 0 18px rgba(179,136,235,.3);
+            display:flex; align-items:center; gap:8px;
+        }
+        .box h2:before{content:"◜"; color:var(--purple); opacity:.85; margin-right:-4px}
+        .box h2:after{content:"◝"; color:var(--purple); opacity:.85; margin-left:auto}
+
+        /* main column */
+        main{display:flex; flex-direction:column; gap:10px}
+        .intro{display:grid; grid-template-columns:110px 1fr; gap:10px; align-items:flex-start}
+        .pfp{width:100px;height:100px;border:2px solid var(--teal-2); background:#0a0d0e; image-rendering:pixelated; box-shadow:0 0 12px rgba(111,169,168,.35); background-size:cover; background-position:center;}
+        .intro p{margin:.2em 0; line-height:1.2}
+        .divider{height:1px; background:linear-gradient(90deg,transparent, var(--teal) 35%, var(--purple) 65%, transparent); opacity:.35; margin:10px -6px}
+        .blog .entry{padding:8px 10px; margin:8px 0; background:var(--boxbg-2); border-left:3px solid var(--teal);}
+        .blog .meta{color:var(--silver); opacity:.8}
+        .projects ul{list-style:none; padding:0; margin:0}
+        .projects li{padding:8px 10px; border-bottom:1px dashed rgba(111,169,168,.25)}
+        .projects li:last-child{border-bottom:0}
+
+        /* sidebar */
+        aside{display:flex; flex-direction:column; gap:10px}
+        .panel{padding:10px 12px}
+        .panel .badge{display:inline-block; font-family:"Press Start 2P"; font-size:11px; letter-spacing:1px; padding:4px 6px; border:1px solid var(--teal-2); background:#051214; color:var(--ink)}
+        .online{color:#000; background:var(--green-online); text-shadow:none; border-color:#0e5038}
+        .list{margin:6px 0 0; padding:0; list-style:none}
+        .list li{padding:3px 0; display:flex; align-items:center; gap:8px}
+        .dot{width:6px; height:6px; background:var(--teal); box-shadow:0 0 8px var(--teal); display:inline-block}
+        .statusline{font-family:"Press Start 2P"; font-size:10px; letter-spacing:1px; color:var(--silver)}
+
+        /* pixel stars/badges on sidebar */
+        .pixelstar{width:12px; height:12px; image-rendering:pixelated; background:radial-gradient(circle, #fff 40%, transparent 41%); box-shadow:0 0 8px #fff; opacity:.9}
+
+        /* LOVE BOX styles */
+        .love-box {position:relative;}
+        .love-box h2 {display:flex; align-items:center; justify-content:space-between;}
+        .love-box img {width:32px; height:32px; image-rendering:pixelated;}
+        .love-box ul {list-style:none; padding:0; margin:0;}
+        .love-box li {padding:6px 10px; border-bottom:1px dashed rgba(111,169,168,.25);}
+        .love-box li:last-child {border-bottom:none;}
+
+        /* footer */
+        footer{grid-column:1/-1; margin:8px auto 0; color:#789; font-size:15px}
+        footer small{opacity:.8}
+
+        /* neko */
+        #neko{position:fixed; left:50%; top:60%; width:32px; height:32px; z-index:9; pointer-events:none; background:url('https://raw.githubusercontent.com/naptha/tinygif/master/examples/cat-run.gif') center/cover no-repeat; image-rendering:pixelated; filter:drop-shadow(0 0 10px rgba(179,136,235,.3));}
+
+        /* canvases */
+        canvas.bg{position:fixed; inset:0; z-index:0}
+        #rain{z-index:0; opacity:.58}
+        #stars{z-index:0; opacity:.45}
+
+        @media (max-width:1050px){
+            .wrap{grid-template-columns:1fr}
+            aside{order:3}
+        }
+    </style>
+</head>
+<body class="crt">
+
+<!-- Background canvases -->
+<canvas id="stars" class="bg"></canvas>
+<canvas id="rain"  class="bg"></canvas>
+
+<div class="wrap">
+    <div id="logo">
+        <div class="box">
+      <pre style="text-align:center; font-family:monospace; font-size:14px; line-height:1.2; color:var(--teal); text-shadow:0 0 8px rgba(111,227,219,.65), 0 0 18px rgba(179,136,235,.35); overflow-x:auto; white-space:pre;">
+▄▄▌ ▐ ▄▌▄▄▄ .▄▄▌   ▄▄·       • ▌ ▄ ·. ▄▄▄ .    ▄▄▄▄▄
+██· █▌▐█▀▄.▀·██•  ▐█ ▌▪▪     ·██ ▐███▪▀▄.▀·    •██  ▪
+██▪▐█▐▐▌▐▀▀▪▄██▪  ██ ▄▄ ▄█▀▄ ▐█ ▌▐▌▐█·▐▀▀▪▄     ▐█.▪ ▄█▀▄
+▐█▌██▐█▌▐█▄▄▌▐█▌▐▌▐███▌▐█▌.▐▌██ ██▌▐█▌▐█▄▄▌     ▐█▌·▐█▌.▐▌
+ ▀▀▀▀ ▀▪ ▀▀▀ .▀▀▀ ·▀▀▀  ▀█▄▀▪▀▀  █▪▀▀▀ ▀▀▀      ▀▀▀  ▀█▄▀▪
+·▄▄▄▄              • ▌ ▄ ·. .▄▄ ·      ▌ ▐·      ▪  ·▄▄▄▄  ▄▄
+██▪ ██ ▪     ▪     ·██ ▐███▪▐█ ▀.     ▪█·█▌▪     ██ ██▪ ██ ██▌
+▐█· ▐█▌ ▄█▀▄  ▄█▀▄ ▐█ ▌▐▌▐█·▄▀▀▀█▄    ▐█▐█• ▄█▀▄ ▐█·▐█· ▐█▌▐█·
+██. ██ ▐█▌.▐▌▐█▌.▐▌██ ██▌▐█▌▐█▄▪▐█     ███ ▐█▌.▐▌▐█▌██. ██ .▀
+▀▀▀▀▀•  ▀█▄▀▪ ▀█▄▀▪▀▀  █▪▀▀▀ ▀▀▀▀     . ▀   ▀█▄▀▪▀▀▀▀▀▀▀▀•  ▀
+      </pre>
+        </div>
+    </div>
+
+    <!-- MAIN COLUMN -->
+    <main>
+        <section class="box intro">
+            <div class="pfp" style="background-image:url('https://upload-os-bbs.hoyolab.com/upload/2025/06/08/457273532/5de6e182b60cd89715acd86058e94b0e_4378876842308477252.webp?x-oss-process=image%2Fresize%2Cs_1000%2Fauto-orient%2C0%2Finterlace%2C1%2Fformat%2Cwebp%2Fquality%2Cq_70')"></div>
+            <div>
+                <h2>WELCOME</h2>
+                <p>hallo i'm <b>doom</b>. i made this website cause cardd.co and strawpage was too plain for me. </p>
+                <p>Quick facts: - i really like pixel art and pixelated gifs, they're really nice. - i've been coding since i was 7. - was born in Armenia but now living in America </p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="box blog">
+            <h2>BLOG</h2>
+            <div class="entry"><div class="meta">2025-08-18</div><div>changed my whole website.</div></div>
+            <div class="entry"><div class="meta">2025-08-17</div><div>was having a mental crisis about what to do</div></div>
+            <div class="entry"><div class="meta">2025-08-17</div><div>beginning of my website creation</div></div>
+        </section>
+
+        <section class="box projects">
+            <h2>PROJECTS</h2>
+            <ul>
+                <li><b>Custom discord themes</b> — for myself lol.</li>
+                <li><b>dumbass games</b> — anything my dumb brain can think of.</li>
+                <li><b>cats.</b> — cats. tons of cats.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+        <!-- PROFILES BOX -->
+        <section class="box profiles">
+            <h2>Profiles</h2>
+            <ul>
+                <li><a href="https://www.roblox.com/users/992234288/profile" target="_blank">Roblox</a></li>
+                <li><a href="https://steamcommunity.com/profiles/76561199111952775/" target="_blank">Steam</a></li>
+                <li><a href="https://www.youtube.com/@doomzoomr-r" target="_blank">Youtube (I don't even post lol)</a></li>
+            </ul>
+        </section>
+
+        <div class="box">I'm <span style="color:lime;">ONLINE!</span></div>
+        <div class="box"><h3>A song I'm currently obsessed with:</h3><img src="https://i.imgur.com/xzGE0Mq.png" class="pixel-art"><p>Miss Construction - Hass Und Liebe</p></div>
+        <div class="box"><h3>Current status:</h3><img src="https://s3.getstickerpack.com/storage/uploads/sticker-pack/genshin-impact-lynette/sticker_4.png?103fd829c3f12a2dd1d1c85f633dfc1f&d=200x200" class="pixel-art"><p>Bored :P</p></div>
+        <div class="box"><img src="https://giffiles.alphacoders.com/424/4244.gif" class="pixel-art"><p>I love you so much Cam!!! Never give up</p></div>
+    </aside>
+</div>
+
+<script>
+    // Pixel rain effect
+    const canvas = document.getElementById('rain');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const letters = '01';
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+
+    function draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#a7d9ff';
+        ctx.font = fontSize + 'px monospace';
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters[Math.floor(Math.random() * letters.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(draw, 33);
+
+    // Inject Love Box
+    const loveBox = document.createElement('section');
+    loveBox.className = 'box love-box';
+    loveBox.innerHTML = `
+<h2>All of the people I love <img src="https://media.tenor.com/BSyvV6ds74IAAAAj/pixel-heart.gif"></h2>
+<ul>
+  <li>- my mom</li>
+  <li>- my dad</li>
+  <li>- my brother</li>
+  <li>- my dog</li>
+  <li>- cam</li>
+  <li>- bluu/sky</li>
+  <li>- sunnie</li>
+  <li>- sav/cixija</li>
+  <li>- benny</li>
+  <li>- everyone in NCW!!</li>
+</ul>
+`;
+    document.querySelector('main').appendChild(loveBox);
+</script>
+</body>
+</html>
